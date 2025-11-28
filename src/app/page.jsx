@@ -1,9 +1,12 @@
 import FeaturedProducts from "@/components/FeaturesProducts";
 
 export default async function Home() {
-  const res = await fetch("http://localhost:5000/products", {
-    cache: "no-store",
-  });
+  const res = await fetch(
+    "https://tech-bazar-vercel-backend.vercel.app/products",
+    {
+      cache: "no-store",
+    }
+  );
   const products = await res.json();
 
   return (

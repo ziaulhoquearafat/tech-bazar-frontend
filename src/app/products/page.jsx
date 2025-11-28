@@ -8,7 +8,7 @@ export default function ProductsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/products")
+    fetch("https://tech-bazar-vercel-backend.vercel.app/products")
       .then((res) => res.json())
       .then((data) => {
         setProducts(data);

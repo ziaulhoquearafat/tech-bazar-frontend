@@ -8,7 +8,9 @@ export default function ManageProductsPage() {
   const [loading, setLoading] = useState(true);
 
   const fetchProducts = async () => {
-    const res = await fetch("http://localhost:5000/products");
+    const res = await fetch(
+      "https://tech-bazar-vercel-backend.vercel.app/products"
+    );
     const data = await res.json();
     setProducts(data);
     setLoading(false);
@@ -18,7 +20,7 @@ export default function ManageProductsPage() {
     const confirm = window.confirm("Are you sure you want to delete?");
     if (!confirm) return;
 
-    await fetch(`http://localhost:5000/products/${id}`, {
+    await fetch(`https://tech-bazar-vercel-backend.vercel.app/products/${id}`, {
       method: "DELETE",
     });
 
